@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0'
+
+// FIX: Wrapped inside the 'java' extension block for Gradle 9+ compatibility
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+application {
+    mainClass = 'com.example.converter.Main'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Lightweight web server
+    implementation 'com.sparkjava:spark-core:2.9.4'
+    implementation 'org.eclipse.jetty:jetty-server:9.4.51.v20230217'
+
+    // File upload parsing
+    implementation 'commons-fileupload:commons-fileupload:1.5'
+    implementation 'commons-io:commons-io:2.11.0'
+
+    // Apache POI for PowerPoint/Word handling and images
+    implementation 'org.apache.poi:poi:5.2.3'
+    implementation 'org.apache.poi:poi-ooxml:5.2.3'
+    implementation 'org.apache.poi:poi-scratchpad:5.2.3'
+
+    // PDFBox for creating PDF and embedding images
+    implementation 'org.apache.pdfbox:pdfbox:2.0.27'
+
+    // docx4j + FOP for DOCX -> PDF
+    // docx4j + FOP for DOCX -> PDF
+    implementation 'org.docx4j:docx4j-core:11.4.11'
+    implementation 'org.docx4j:docx4j-export-fo:11.4.11'
+    implementation 'org.apache.xmlgraphics:fop:2.8'
+}
+//runtimeOnly 'org.slf4j:slf4j-simple:2.0.7'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': application.mainClass
+    }
+}
